@@ -1,0 +1,29 @@
+{
+  "name": "ethdenver-challenge",
+  "version": "1.0.0",
+  "description": "ETHDenver 2026 Arbitrum Challenge Contract",
+  "scripts": {
+    "build": "forge build",
+    "clean": "forge clean",
+    "test": "forge test",
+    "test:watch": "forge test -vvv --watch",
+    "test:coverage": "forge coverage",
+    "anvil": "anvil --chain-id 1337",
+    "abi": "jq '.abi' ./out/ETHDenverChallenge.sol/ETHDenverChallenge.json",
+    "bytecode": "jq -r '.bytecode.object' ./out/ETHDenverChallenge.sol/ETHDenverChallenge.json",
+    "deploy:local": "forge create contracts/ETHDenverChallenge.sol:ETHDenverChallenge --broadcast --private-key $PRIVATE_KEY --rpc-url http://localhost:8545",
+    "deploy:arb-sepolia": "forge create contracts/ETHDenverChallenge.sol:ETHDenverChallenge --broadcast --private-key $PRIVATE_KEY --rpc-url https://sepolia-rollup.arbitrum.io/rpc --verify --verifier etherscan --etherscan-api-key $ARBISCAN_API_KEY --chain arbitrum-sepolia",
+    "deploy:arb-sepolia:no-verify": "forge create contracts/ETHDenverChallenge.sol:ETHDenverChallenge --broadcast --private-key $PRIVATE_KEY --rpc-url https://sepolia-rollup.arbitrum.io/rpc",
+    "verify:arb-sepolia": "forge verify-contract $CONTRACT_ADDRESS contracts/ETHDenverChallenge.sol:ETHDenverChallenge --verifier etherscan --etherscan-api-key $ARBISCAN_API_KEY --chain arbitrum-sepolia",
+    "check-progress": "echo 'Usage: cast call $CONTRACT_ADDRESS checkProgress(address)(uint8) <ADDRESS> --rpc-url https://sepolia-rollup.arbitrum.io/rpc'",
+    "get-registered-count": "cast call $CONTRACT_ADDRESS 'getRegisteredCount()(uint256)' --rpc-url https://sepolia-rollup.arbitrum.io/rpc",
+    "get-registered-addresses": "cast call $CONTRACT_ADDRESS 'getRegisteredAddresses()(address[])' --rpc-url https://sepolia-rollup.arbitrum.io/rpc"
+  },
+  "keywords": [
+    "solidity",
+    "ethereum",
+    "arbitrum",
+    "ethdenver"
+  ],
+  "license": "MIT"
+}
